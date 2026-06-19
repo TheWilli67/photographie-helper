@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <!-- ================================================================
+       canon-600d/index.html — Accueil du guide Canon EOS 600D
+       Utilisateur : William H.
+
+       Rôle de cette page :
+         Page d'accueil spécifique au Canon EOS 600D.
+         Identifie l'utilisateur (William H.) et le matériel disponible.
+         Renvoie vers les 3 sections du guide via des cartes cliquables.
+
+       Navigation :
+         ← Retour sélection : ../index.html  (choisir un autre boîtier)
+         → Sections du guide (liens relatifs dans le même dossier) :
+             regle-des-500-nuit.html
+             bague-de-zoom.html
+             reglages-par-genre.html
+       ================================================================ -->
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Canon EOS 600D · William H.</title>
+
+  <!-- ── Google Fonts ─────────────────────────────────────────────── -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ================================================================
+       DESIGN SYSTEM — identique à toutes les pages du projet
+       ================================================================ */
+    :root {
+      --bg:          #0B1120;
+      --bg-2:        #111A2E;
+      --ink:         #EAEEF7;
+      --muted:       #8A99B5;
+      --faint:       #5A6B8C;
+      --amber:       #F0A93B;
+      --amber-dim:   #B57E2C;
+      --cyan:        #5FC9D6;
+      --line:        rgba(255,255,255,0.08);
+      --line-strong: rgba(255,255,255,0.14);
+      --display: 'Space Grotesk', system-ui, sans-serif;
+      --body:    'Inter',         system-ui, sans-serif;
+      --mono:    'IBM Plex Mono', ui-monospace, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    a { color: inherit; text-decoration: none; }
+    a, button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: var(--body);
+      background:
+        radial-gradient(1200px 700px at 78% -10%, rgba(95,201,214,0.07),  transparent 60%),
+        radial-gradient(900px  600px at 10%  5%,  rgba(240,169,59,0.06),  transparent 55%),
+        var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      padding: 0 20px 80px;
+    }
+
+    .wrap { max-width: 880px; margin: 0 auto; }
+
+    /* ── Champ d'étoiles ─────────────────────────────────────────────── */
+    .stars { position: fixed; inset: 0; z-index: -1; overflow: hidden; }
+    .stars i {
+      position: absolute; border-radius: 50%;
+      background: #fff; opacity: .5;
+      animation: tw 4s ease-in-out infinite;
+    }
+    @keyframes tw { 0%,100%{opacity:.15} 50%{opacity:.7} }
+
+    /* ── Lien retour vers le sélecteur d'équipement ──────────────────── */
+    .back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--faint);
+      padding: 22px 0 0;
+      transition: color .15s;
+    }
+    .back:hover { color: var(--muted); }
+
+    /* ================================================================
+       EN-TÊTE
+       ================================================================ */
+    header { padding: 48px 0 36px; border-bottom: 1px solid var(--line); }
+
+    .eyebrow {
+      font-family: var(--mono); font-size: 12px; letter-spacing: .22em;
+      text-transform: uppercase; color: var(--amber); margin-bottom: 18px;
+    }
+
+    h1 {
+      font-family: var(--display); font-weight: 700;
+      font-size: clamp(34px, 7vw, 56px);
+      line-height: 1.02; letter-spacing: -.02em;
+    }
+    h1 span {
+      color: var(--muted); display: block; font-weight: 500;
+      font-size: clamp(16px, 3.4vw, 22px); margin-top: 14px; letter-spacing: 0;
+    }
+
+    /* Badge utilisateur en amber */
+    .user-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--mono); font-size: 13px; font-weight: 600;
+      color: var(--amber);
+      background: rgba(240,169,59,0.10);
+      border: 1px solid var(--amber-dim);
+      padding: 7px 14px; border-radius: 8px; margin-top: 22px;
+    }
+    .user-badge::before { content: "Utilisateur ·"; color: var(--muted); font-weight: 400; }
+
+    /* Badges matériel */
+    .gear { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+    .gear b {
+      font-family: var(--mono); font-size: 12px; font-weight: 500;
+      color: var(--muted); background: var(--bg-2);
+      border: 1px solid var(--line); padding: 6px 11px; border-radius: 6px;
+    }
+    .gear b em { color: var(--cyan); font-style: normal; }
+
+    /* ================================================================
+       GRILLE DE NAVIGATION VERS LES 3 SECTIONS
+       ================================================================ */
+    .nav-section { padding: 54px 0 0; }
+
+    .nav-label {
+      font-family: var(--mono); font-size: 11px; letter-spacing: .2em;
+      text-transform: uppercase; color: var(--faint); margin-bottom: 22px;
+    }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+
+    /* Carte de section cliquable */
+    .nav-card {
+      display: block;
+      background: var(--bg-2);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 28px 24px 36px;
+      transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+      position: relative;
+    }
+    .nav-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--amber-dim);
+      box-shadow: 0 8px 32px rgba(0,0,0,.35);
+    }
+
+    .nav-card .num {
+      font-family: var(--mono); font-size: 11px;
+      color: var(--amber-dim); letter-spacing: .12em; margin-bottom: 14px;
+    }
+    .nav-card .icon { font-size: 28px; line-height: 1; margin-bottom: 14px; }
+    .nav-card h2 {
+      font-family: var(--display); font-weight: 600;
+      font-size: 20px; letter-spacing: -.01em; margin-bottom: 8px;
+    }
+    .nav-card p { font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+
+    /* Flèche animée en bas à droite */
+    .nav-card .arrow {
+      position: absolute; bottom: 20px; right: 22px;
+      font-family: var(--mono); font-size: 18px;
+      color: var(--amber); opacity: .55;
+      transition: opacity .2s ease, transform .2s ease;
+    }
+    .nav-card:hover .arrow { opacity: 1; transform: translateX(5px); }
+
+    /* ── Pied de page ────────────────────────────────────────────────── */
+    footer {
+      margin-top: 60px; padding-top: 24px; border-top: 1px solid var(--line);
+      font-size: 12.5px; color: var(--faint); font-family: var(--mono);
+    }
+
+    @media (max-width: 640px) {
+      header { padding-top: 32px; }
+      .nav-grid { grid-template-columns: 1fr; }
+      /* Carte pleine largeur : réduit le padding sur petit écran */
+      .nav-card { padding: 22px 20px 32px; }
+      /* Badges matériel : texte plus lisible sur mobile */
+      .gear b { font-size: 11px; padding: 5px 9px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Champ d'étoiles décoratif -->
+<div class="stars" id="stars" aria-hidden="true"></div>
+
+<div class="wrap">
+
+  <!-- ── Retour vers le sélecteur d'équipement ──────────────────────── -->
+  <a class="back" href="../index.html" aria-label="Retour à la sélection d'équipement">
+    ← Équipement
+  </a>
+
+  <!-- ================================================================
+       EN-TÊTE
+       ================================================================ -->
+  <header>
+    <div class="eyebrow">Carnet de terrain · Photographie</div>
+    <h1>Canon EOS 600D
+      <span>Réglages, focales et pose longue — antisèche pour tes sorties</span>
+    </h1>
+    <!-- Badge identifiant le propriétaire de ce carnet -->
+    <div class="user-badge" aria-label="Utilisateur : William H.">William H.</div>
+    <!-- Badges récapitulatifs du matériel -->
+    <div class="gear" role="list" aria-label="Matériel de William H.">
+      <b role="listitem">Boîtier <em>600D · APS-C ×1,6</em></b>
+      <b role="listitem">EF-S <em>18–55 mm</em></b>
+      <b role="listitem">EF-S <em>55–250 mm</em></b>
+      <b role="listitem">EF <em>50 mm</em></b>
+    </div>
+  </header>
+
+  <!-- ================================================================
+       NAVIGATION VERS LES 3 SECTIONS DU GUIDE
+       Liens relatifs dans le même dossier canon-600d/
+       ================================================================ -->
+  <section class="nav-section" aria-labelledby="nav-label">
+    <div class="nav-label" id="nav-label" aria-hidden="true">Choisir une section</div>
+
+    <nav class="nav-grid" aria-label="Sections du guide Canon 600D">
+
+      <!-- Carte 1 : Règle des 500 & Nuit -->
+      <a class="nav-card" href="regle-des-500-nuit.html">
+        <div class="num">Section 01</div>
+        <div class="icon">🌌</div>
+        <h2>Règle des 500 & Nuit</h2>
+        <p>Calcule le temps de pose max sans filé d'étoiles. Réglages pour la photo nocturne.</p>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+
+      <!-- Carte 2 : Bague de zoom -->
+      <a class="nav-card" href="bague-de-zoom.html">
+        <div class="num">Section 02</div>
+        <div class="icon">🔭</div>
+        <h2>Bague de zoom</h2>
+        <p>Lis et règle la focale sur ton 18–55 mm et ton 55–250 mm grâce au schéma annoté.</p>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+
+      <!-- Carte 3 : Réglages par genre -->
+      <a class="nav-card" href="reglages-par-genre.html">
+        <div class="num">Section 03</div>
+        <div class="icon">📷</div>
+        <h2>Réglages par genre</h2>
+        <p>Paysage, portrait, groupe, animalier — points de départ Mode / Ouverture / ISO / Vitesse.</p>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+
+    </nav>
+  </section>
+
+  <footer>
+    Carnet personnel · Canon EOS 600D · EF-S 18–55 / 55–250 · EF 50 · William H.
+  </footer>
+
+</div><!-- /.wrap -->
+
+<!-- ================================================================
+     JAVASCRIPT — Génération du champ d'étoiles
+     ================================================================ -->
+<script>
+  (function () {
+    const container = document.getElementById('stars');
+    let html = '';
+    for (let i = 0; i < 70; i++) {
+      const x     = (Math.random() * 100).toFixed(2);
+      const y     = (Math.random() * 100).toFixed(2);
+      const delay = (Math.random() * 4).toFixed(1);
+      const size  = (Math.random() * 1.5 + 0.5).toFixed(1);
+      html += `<i style="left:${x}%;top:${y}%;width:${size}px;height:${size}px;animation-delay:${delay}s"></i>`;
+    }
+    container.innerHTML = html;
+  })();
+</script>
+
+</body>
+</html>

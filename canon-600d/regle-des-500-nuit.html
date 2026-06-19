@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <!-- ================================================================
+       canon-600d/regle-des-500-nuit.html
+       Carnet de terrain — Canon EOS 600D
+       Utilisateur : William H.
+
+       Contenu de cette page :
+         Section 01 — Calculateur règle des 500 (interactif)
+           · Slider de focale (18 mm → 250 mm)
+           · Boutons de raccourci groupés par objectif
+           · Affichage du temps de pose max et de la focale équivalente
+           · Formule : 500 / (focale × 1.6) où 1.6 = crop APS-C du 600D
+         Section 02 — Fiche réglages Nuit & ciel étoilé
+           · Mode M ou BULB, f/4, ISO 1600–3200, ~15 s, MF
+
+       Navigation :
+         ← Retour      : ../index.html
+         → Suivant     : bague-de-zoom.html
+         → Réglages    : reglages-par-genre.html
+       ================================================================ -->
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Règle des 500 & Nuit — Canon 600D · William H.</title>
+
+  <!-- ── Google Fonts (même jeu que tout le projet) ─────────────────── -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ================================================================
+       DESIGN SYSTEM — identique à index.html
+       ================================================================ */
+    :root {
+      --bg:          #0B1120;
+      --bg-2:        #111A2E;
+      --bg-3:        #18243D;
+      --ink:         #EAEEF7;
+      --muted:       #8A99B5;
+      --faint:       #5A6B8C;
+      --amber:       #F0A93B;
+      --amber-dim:   #B57E2C;
+      --cyan:        #5FC9D6;
+      --line:        rgba(255,255,255,0.08);
+      --line-strong: rgba(255,255,255,0.14);
+      --display: 'Space Grotesk', system-ui, sans-serif;
+      --body:    'Inter',         system-ui, sans-serif;
+      --mono:    'IBM Plex Mono', ui-monospace, monospace;
+    }
+
+    /* ── Reset ───────────────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    a { color: inherit; text-decoration: none; }
+    a, button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+
+    /* ── Corps ───────────────────────────────────────────────────────── */
+    body {
+      font-family: var(--body);
+      background:
+        radial-gradient(1200px 700px at 78% -10%, rgba(95,201,214,0.07),  transparent 60%),
+        radial-gradient(900px  600px at 10%  5%,  rgba(240,169,59,0.06),  transparent 55%),
+        var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      padding: 0 20px 80px;
+    }
+
+    .wrap { max-width: 880px; margin: 0 auto; }
+
+    /* ── Champ d'étoiles ─────────────────────────────────────────────── */
+    .stars { position: fixed; inset: 0; z-index: -1; overflow: hidden; }
+    .stars i {
+      position: absolute;
+      border-radius: 50%;
+      background: #fff; opacity: .5;
+      animation: tw 4s ease-in-out infinite;
+    }
+    @keyframes tw { 0%,100%{opacity:.15} 50%{opacity:.7} }
+
+    /* ================================================================
+       BARRE DE NAVIGATION PERSISTANTE
+       Présente sur toutes les sous-pages du projet.
+       Le lien actif est mis en amber via aria-current="page".
+       ================================================================ */
+    nav.topbar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding: 22px 0 0;
+    }
+    nav.topbar a {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+      padding: 10px 14px;
+      min-height: 44px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      transition: color .15s ease, border-color .15s ease;
+    }
+    nav.topbar a:hover          { color: var(--ink); border-color: var(--line); }
+    /* Page courante : bordure + couleur amber */
+    nav.topbar a[aria-current]  { color: var(--amber); border-color: var(--amber-dim); }
+    /* Séparateur "/" entre les liens */
+    nav.topbar .sep { font-family: var(--mono); font-size: 12px; color: var(--faint); }
+
+    /* ── En-tête de page ─────────────────────────────────────────────── */
+    header { padding: 48px 0 28px; border-bottom: 1px solid var(--line); }
+    .eyebrow {
+      font-family: var(--mono); font-size: 12px; letter-spacing: .22em;
+      text-transform: uppercase; color: var(--amber); margin-bottom: 16px;
+    }
+    h1 {
+      font-family: var(--display); font-weight: 700;
+      font-size: clamp(28px, 6vw, 46px);
+      line-height: 1.04; letter-spacing: -.02em;
+    }
+    h1 span {
+      color: var(--muted); display: block; font-weight: 500;
+      font-size: clamp(14px, 3vw, 18px); margin-top: 12px;
+    }
+
+    /* ── Sections ────────────────────────────────────────────────────── */
+    section { padding: 54px 0 0; }
+    .sec-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 26px; }
+    .sec-num  { font-family: var(--mono); color: var(--amber-dim); font-size: 13px; }
+    h2 {
+      font-family: var(--display); font-weight: 600;
+      font-size: clamp(22px, 4.4vw, 30px); letter-spacing: -.01em;
+    }
+    .lede { color: var(--muted); max-width: 60ch; margin-top: -14px; margin-bottom: 26px; font-size: 15px; }
+
+    /* ================================================================
+       CALCULATEUR RÈGLE DES 500
+       Boîtier sombre avec écran d'affichage façon appareil rétro.
+       ================================================================ */
+    .calc {
+      background: linear-gradient(180deg, var(--bg-2) 0%, var(--bg-2) 60%, #0d1426 100%);
+      border: 1px solid var(--line-strong);
+      border-radius: 18px;
+      padding: 30px 26px 28px;
+    }
+
+    /* Écran d'affichage principal */
+    .readout {
+      background: #070C16;
+      border: 1px solid rgba(240,169,59,0.25);
+      border-radius: 12px;
+      padding: 22px 24px;
+      text-align: center;
+      box-shadow: inset 0 0 40px rgba(240,169,59,0.06);
+      position: relative; overflow: hidden;
+    }
+    /* Effet scan-lines CRT (purement décoratif) */
+    .readout::after {
+      content: "";
+      position: absolute; inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent, transparent 3px,
+        rgba(0,0,0,0.18) 3px, rgba(0,0,0,0.18) 4px
+      );
+      pointer-events: none; opacity: .4;
+    }
+    .readout .label {
+      font-family: var(--mono); font-size: 11px;
+      letter-spacing: .2em; text-transform: uppercase; color: var(--faint);
+    }
+    /* Grande valeur numérique (secondes) */
+    .readout .big {
+      font-family: var(--mono); font-weight: 600;
+      font-size: clamp(46px, 12vw, 72px);
+      line-height: 1; color: var(--amber);
+      text-shadow: 0 0 22px rgba(240,169,59,0.45);
+      margin: 6px 0 2px;
+    }
+    .readout .big small { font-size: .34em; color: var(--amber-dim); letter-spacing: .02em; }
+    /* Sous-ligne : focale + équivalent plein format */
+    .readout .sub { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+    .readout .sub b { color: var(--cyan); font-weight: 500; }
+
+    /* Zone du slider */
+    .slider-row { margin-top: 26px; }
+    .slider-top {
+      display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px;
+    }
+    .slider-top .ttl { font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+    .slider-top .val { font-family: var(--mono); font-weight: 600; color: var(--ink); font-size: 18px; }
+    .slider-top .val b { color: var(--amber); }
+
+    /* Slider personnalisé : suppression du style navigateur natif */
+    input[type=range] {
+      -webkit-appearance: none; appearance: none;
+      width: 100%; height: 4px; border-radius: 4px;
+      /* La propriété CSS --fill est mise à jour par le JS pour colorier la piste */
+      background: linear-gradient(90deg, var(--amber) var(--fill, 0%), #243149 var(--fill, 0%));
+      outline: none; cursor: pointer;
+    }
+    input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 22px; height: 22px; border-radius: 50%;
+      background: var(--amber); border: 3px solid #0B1120; cursor: pointer;
+      box-shadow: 0 0 0 1px var(--amber), 0 0 14px rgba(240,169,59,0.6);
+    }
+    input[type=range]::-moz-range-thumb {
+      width: 18px; height: 18px; border-radius: 50%;
+      background: var(--amber); border: 3px solid #0B1120; cursor: pointer;
+      box-shadow: 0 0 14px rgba(240,169,59,0.6);
+    }
+
+    /* Boutons de focale rapide, groupés par objectif */
+    .ticks { display: flex; justify-content: space-between; margin-top: 10px; }
+    .ticks button {
+      font-family: var(--mono); font-size: 12px; color: var(--muted);
+      background: transparent; border: 1px solid var(--line); border-radius: 6px;
+      padding: 11px 14px; min-height: 44px; /* cible tactile 44 px */
+      cursor: pointer; transition: all .15s ease; flex: 0 0 auto;
+    }
+    .ticks button:hover,
+    .ticks button:focus-visible { color: var(--ink); border-color: var(--amber-dim); }
+    /* Bouton actif : fond amber, texte sombre */
+    .ticks button.on { color: var(--bg); background: var(--amber); border-color: var(--amber); font-weight: 600; }
+    .ticks .grp { display: flex; gap: 6px; flex-wrap: wrap; }
+    /* Label de l'objectif à gauche du groupe de boutons */
+    .ticks .lens-lbl { font-family: var(--mono); font-size: 10px; color: var(--faint); align-self: center; letter-spacing: .1em; }
+
+    /* Note contextuelle sous le calculateur (mise à jour par le JS) */
+    .note { font-size: 13px; color: var(--muted); margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
+    .note b { color: var(--ink); font-weight: 600; }
+
+    /* ================================================================
+       CARTE DE RÉGLAGES — Nuit & ciel étoilé
+       ================================================================ */
+    .card {
+      background: var(--bg-2);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 22px 20px;
+    }
+    .card .ic { font-size: 22px; line-height: 1; }
+    .card h3  { font-family: var(--display); font-weight: 600; font-size: 19px; margin: 12px 0 3px; }
+    /* Objectif recommandé en cyan monospace */
+    .card .obj { font-family: var(--mono); font-size: 11px; color: var(--cyan); letter-spacing: .04em; margin-bottom: 16px; }
+
+    /* Grille de specs : une ligne par paramètre (clé | valeur) */
+    .specs { display: grid; gap: 0; }
+    .specs div {
+      display: flex; justify-content: space-between; gap: 10px;
+      padding: 7px 0; border-top: 1px solid var(--line); font-size: 13px;
+    }
+    .specs div:first-child { border-top: none; }
+    .specs .k { color: var(--faint); font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; align-self: center; }
+    .specs .v { font-family: var(--mono); color: var(--ink); font-weight: 500; text-align: right; }
+    .specs .v.amber { color: var(--amber); } /* valeur clé à retenir */
+
+    /* Astuce pratique avec bordure gauche amber */
+    .tip { margin-top: 14px; font-size: 12.5px; color: var(--muted); border-left: 2px solid var(--amber-dim); padding-left: 11px; }
+
+    /* ── Pied de page ────────────────────────────────────────────────── */
+    footer { margin-top: 60px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--faint); font-family: var(--mono); }
+
+    /* ── Responsive ──────────────────────────────────────────────────── */
+    @media (max-width: 640px) {
+      header { padding-top: 36px; }
+      .ticks { flex-direction: column; gap: 14px; align-items: flex-start; }
+      /* Ajuste le padding du calculateur sur petits écrans */
+      .calc { padding: 20px 16px 18px; }
+      .readout { padding: 18px 16px; }
+    }
+    /* Pouce du slider plus grand sur écrans tactiles */
+    @media (hover: none) and (pointer: coarse) {
+      input[type=range]::-webkit-slider-thumb {
+        width: 32px; height: 32px;
+        box-shadow: 0 0 0 1px var(--amber), 0 0 18px rgba(240,169,59,0.7);
+      }
+      input[type=range]::-moz-range-thumb {
+        width: 28px; height: 28px;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Champ d'étoiles décoratif (rempli en JS) -->
+<div class="stars" id="stars" aria-hidden="true"></div>
+
+<div class="wrap">
+
+  <!-- ================================================================
+       BARRE DE NAVIGATION
+       Fil d'ariane : Accueil / [page active] / liens suivants
+       ================================================================ -->
+  <nav class="topbar" aria-label="Navigation principale">
+    <a href="index.html">← 600D</a>
+    <span class="sep" aria-hidden="true">/</span>
+    <!-- aria-current="page" identifie la page active pour les lecteurs d'écran -->
+    <a href="regle-des-500-nuit.html" aria-current="page">Règle des 500 & Nuit</a>
+    <span class="sep" aria-hidden="true">/</span>
+    <a href="bague-de-zoom.html">Bague de zoom</a>
+    <span class="sep" aria-hidden="true">/</span>
+    <a href="reglages-par-genre.html">Réglages par genre</a>
+  </nav>
+
+  <!-- En-tête de page -->
+  <header>
+    <div class="eyebrow">Canon 600D · William H.</div>
+    <h1>Règle des 500 & Photo de nuit
+      <span>Pose longue, étoiles ponctuelles, réglages nocturnes</span>
+    </h1>
+  </header>
+
+  <!-- ================================================================
+       SECTION 01 — CALCULATEUR RÈGLE DES 500
+       Formule : temps_max(s) = 500 / (focale_mm × crop_factor)
+       Pour le 600D : crop_factor = 1.6 (capteur APS-C)
+       ================================================================ -->
+  <section aria-labelledby="titre-r500">
+
+    <div class="sec-head">
+      <span class="sec-num" aria-hidden="true">01</span>
+      <h2 id="titre-r500">Règle des 500 — pose max sans filé d'étoiles</h2>
+    </div>
+
+    <p class="lede">
+      Au-delà d'un certain temps de pose, les étoiles se déplacent et deviennent des petits traits.
+      Choisis ta focale : le calcul tient compte du facteur ×1,6 de ton capteur APS-C.
+    </p>
+
+    <!-- Boîtier du calculateur -->
+    <div class="calc">
+
+      <!-- Écran d'affichage (mis à jour dynamiquement par le JS) -->
+      <div class="readout" role="status" aria-live="polite" aria-label="Résultat du calculateur">
+        <div class="label">Temps de pose maximal</div>
+        <!-- Valeur en secondes — mise à jour par update() -->
+        <div class="big"><span id="out">17</span><small>s</small></div>
+        <!-- Focale et équivalent plein format -->
+        <div class="sub">
+          à <span id="fdisp">18</span> mm · cadrage équivalent <b id="eff">29</b> mm plein format
+        </div>
+      </div><!-- /.readout -->
+
+      <!-- Contrôle slider de focale -->
+      <div class="slider-row">
+        <div class="slider-top">
+          <span class="ttl">Focale</span>
+          <span class="val"><b id="fval">18</b> mm</span>
+        </div>
+
+        <!-- Slider : plage 18–250 mm (couverture des 3 objectifs) -->
+        <input type="range" id="focal"
+               min="18" max="250" value="18" step="1"
+               aria-label="Sélectionner la focale en millimètres">
+
+        <!-- Boutons de raccourci groupés par objectif -->
+        <div class="ticks" role="group" aria-label="Raccourcis focales par objectif">
+
+          <!-- EF-S 18–55 mm : focales caractéristiques -->
+          <div class="grp">
+            <span class="lens-lbl" aria-hidden="true">18–55</span>
+            <button data-f="18"  class="on" aria-pressed="true">18</button>
+            <button data-f="24"  aria-pressed="false">24</button>
+            <button data-f="35"  aria-pressed="false">35</button>
+            <button data-f="55"  aria-pressed="false">55</button>
+          </div>
+
+          <!-- EF 50 mm fixe -->
+          <div class="grp">
+            <span class="lens-lbl" aria-hidden="true">EF 50</span>
+            <button data-f="50" aria-pressed="false">50</button>
+          </div>
+
+          <!-- EF-S 55–250 mm : focales caractéristiques -->
+          <div class="grp">
+            <span class="lens-lbl" aria-hidden="true">55–250</span>
+            <button data-f="100" aria-pressed="false">100</button>
+            <button data-f="135" aria-pressed="false">135</button>
+            <button data-f="250" aria-pressed="false">250</button>
+          </div>
+
+        </div><!-- /.ticks -->
+      </div><!-- /.slider-row -->
+
+      <!-- Commentaire contextuel — innerHTML écrasé par update() -->
+      <p class="note" id="note" aria-live="polite">
+        <b>À 18 mm :</b> tu peux poser jusqu'à ~17 s en gardant des étoiles ponctuelles.
+        Plus tu zoomes, plus la durée chute.
+        Pour un <b>filé volontaire</b>, dépasse cette limite exprès.
+      </p>
+
+    </div><!-- /.calc -->
+  </section>
+
+  <!-- ================================================================
+       SECTION 02 — FICHE RÉGLAGES NUIT & CIEL ÉTOILÉ
+       Paramètres à combiner avec le résultat du calculateur ci-dessus.
+       ================================================================ -->
+  <section aria-labelledby="titre-nuit">
+
+    <div class="sec-head">
+      <span class="sec-num" aria-hidden="true">02</span>
+      <h2 id="titre-nuit">Réglages recommandés — Nuit & ciel étoilé</h2>
+    </div>
+
+    <p class="lede">
+      Réglages de départ à combiner avec le calculateur ci-dessus.
+      À affiner selon la clarté du ciel et la pollution lumineuse de ton site.
+    </p>
+
+    <!-- Carte de réglages nocturnes -->
+    <article class="card" aria-label="Fiche réglages Nuit et ciel étoilé">
+
+      <div class="ic">🌌</div>
+      <h3>Nuit & ciel étoilé</h3>
+
+      <!-- Objectif et focale optimaux pour la photo nocturne -->
+      <div class="obj">EF-S 18–55 · à 18 mm — le plus grand angle disponible</div>
+
+      <!-- Tableau des paramètres de réglage -->
+      <div class="specs" role="list" aria-label="Paramètres de réglage">
+
+        <!-- Mode d'exposition -->
+        <div role="listitem">
+          <span class="k">Mode</span>
+          <!-- M = contrôle total ; BULB pour les poses > 30 s (filés, time-lapse) -->
+          <span class="v">M · ou BULB &gt; 30 s</span>
+        </div>
+
+        <!-- Ouverture : f/4 est le maximum de l'18–55 à 18 mm -->
+        <div role="listitem">
+          <span class="k">Ouverture</span>
+          <span class="v amber">f/4 (presque à fond)</span>
+        </div>
+
+        <!-- ISO : compromis entre luminosité et bruit numérique -->
+        <div role="listitem">
+          <span class="k">ISO</span>
+          <span class="v">1600 – 3200</span>
+        </div>
+
+        <!-- Vitesse : tirée de la règle des 500 à 18 mm sur APS-C -->
+        <div role="listitem">
+          <span class="k">Vitesse</span>
+          <span class="v amber">~15 s (voir calculateur)</span>
+        </div>
+
+        <!-- Mise au point : l'AF est inopérant de nuit ; passer en MF -->
+        <div role="listitem">
+          <span class="k">Mise au pt</span>
+          <span class="v">MF · écran zoomé sur étoile</span>
+        </div>
+
+      </div><!-- /.specs -->
+
+      <!-- Astuce terrain -->
+      <p class="tip">
+        Trépied + télécommande (ou retardateur 2 s) + verrouillage du miroir.
+        Active la <b>réduction de bruit en pose longue</b> pour un cliché unique ;
+        désactive-la pour des filés d'étoiles enchaînés (sinon l'attente double entre chaque prise).
+      </p>
+
+    </article><!-- /.card -->
+  </section>
+
+  <!-- Pied de page avec lien retour -->
+  <footer>
+    Carnet personnel · Canon EOS 600D · William H. ·
+    <a href="index.html" style="color:var(--amber)">← Canon 600D</a>
+  </footer>
+
+</div><!-- /.wrap -->
+
+<!-- ================================================================
+     JAVASCRIPT
+     1. Génération du champ d'étoiles (décoratif)
+     2. Calculateur règle des 500 (interactif)
+     ================================================================ -->
+<script>
+
+  /* ── 1. Champ d'étoiles ─────────────────────────────────────────── */
+  (function () {
+    const container = document.getElementById('stars');
+    let html = '';
+    for (let i = 0; i < 70; i++) {
+      const x     = (Math.random() * 100).toFixed(2);          /* position X (%) */
+      const y     = (Math.random() * 100).toFixed(2);          /* position Y (%) */
+      const delay = (Math.random() * 4).toFixed(1);            /* décalage anim. (s) */
+      const size  = (Math.random() * 1.5 + 0.5).toFixed(1);   /* taille 0.5–2 px */
+      html += `<i style="left:${x}%;top:${y}%;width:${size}px;height:${size}px;animation-delay:${delay}s"></i>`;
+    }
+    container.innerHTML = html;
+  })();
+
+
+  /* ── 2. Calculateur règle des 500 ──────────────────────────────── */
+
+  /* Facteur de crop APS-C du Canon EOS 600D */
+  const CROP = 1.6;
+
+  /* Références DOM */
+  const slider = document.getElementById('focal');
+  const out    = document.getElementById('out');    /* résultat en secondes      */
+  const fdisp  = document.getElementById('fdisp'); /* focale dans l'écran       */
+  const fval   = document.getElementById('fval');  /* focale dans le label slider*/
+  const eff    = document.getElementById('eff');   /* équivalent plein format   */
+  const note   = document.getElementById('note');  /* commentaire contextuel    */
+  const btns   = [...document.querySelectorAll('.ticks button')];
+
+  /**
+   * Formate un nombre de secondes pour l'affichage.
+   * ≥ 10 s → entier (ex : "17")
+   * < 10 s → 1 décimale (ex : "3.1") pour ne pas perdre la précision
+   */
+  function fmt(s) {
+    return s >= 10 ? Math.round(s) : s.toFixed(1);
+  }
+
+  /**
+   * Met à jour l'interface complète en fonction de la focale choisie.
+   * @param {number|string} f  Focale en millimètres
+   */
+  function update(f) {
+    f = +f;
+
+    /* Application de la règle des 500 corrigée pour l'APS-C */
+    const maxS = 500 / (f * CROP);
+    /* Focale équivalente plein format */
+    const effF = Math.round(f * CROP);
+
+    /* Mise à jour des textes */
+    out.textContent   = fmt(maxS);
+    fdisp.textContent = f;
+    fval.textContent  = f;
+    eff.textContent   = effF;
+
+    /* Remplissage visuel de la piste du slider via une propriété CSS custom */
+    const pct = ((f - 18) / (250 - 18)) * 100;
+    slider.style.setProperty('--fill', pct + '%');
+
+    /* Synchronisation des boutons : actif si même valeur que f */
+    btns.forEach(b => {
+      const active = +b.dataset.f === f;
+      b.classList.toggle('on', active);
+      b.setAttribute('aria-pressed', String(active));
+    });
+
+    /* Commentaire contextuel selon le résultat obtenu */
+    let msg;
+    if (maxS >= 12) {
+      /* Grand angle : pose confortable pour le ciel étoilé */
+      msg = `<b>À ${f} mm :</b> grand angle confortable — jusqu'à ~${fmt(maxS)} s en gardant des étoiles ponctuelles. Idéal pour la voûte étoilée.`;
+    } else if (maxS >= 4) {
+      /* Focale intermédiaire : pose courte, compensation ISO nécessaire */
+      msg = `<b>À ${f} mm :</b> ~${fmt(maxS)} s maxi avant que les étoiles ne filent. Plus serré = pose plus courte, monte un peu l'ISO pour compenser.`;
+    } else {
+      /* Longue focale : impossible d'avoir des étoiles nettes sans suiveur */
+      msg = `<b>À ${f} mm :</b> seulement ~${fmt(maxS)} s avant le filé — la focale est trop longue pour des étoiles nettes en pose fixe. Réserve cette plage aux filés volontaires ou à un suiveur équatorial.`;
+    }
+    note.innerHTML = msg;
+  }
+
+  /* Écouteurs d'événements */
+  slider.addEventListener('input', e => update(e.target.value));
+  btns.forEach(b => b.addEventListener('click', () => {
+    slider.value = b.dataset.f;
+    update(b.dataset.f);
+  }));
+
+  /* Initialisation à 18 mm au chargement de la page */
+  update(18);
+
+</script>
+
+</body>
+</html>

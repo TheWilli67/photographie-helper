@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <!-- ================================================================
+       canon-600d/bague-de-zoom.html
+       Carnet de terrain — Canon EOS 600D
+       Utilisateur : William H.
+
+       Contenu de cette page :
+         Schéma SVG annoté de la bague de zoom EF-S 18–55 mm
+           · Fût de l'objectif vu de face avec les graduations de focale
+           · Trait repère fixe (amber) pointant la focale active
+           · Exemple : bague réglée sur 35 mm
+         Pas à pas : 3 étapes pour lire/régler sa focale sur le terrain
+         Note sur le 55–250 mm (même logique de lecture)
+
+       Navigation :
+         ← Précédent  : regle-des-500-nuit.html
+         → Suivant    : reglages-par-genre.html
+         ← Accueil    : ../index.html
+       ================================================================ -->
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bague de zoom — Canon 600D · William H.</title>
+
+  <!-- ── Google Fonts ─────────────────────────────────────────────── -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ================================================================
+       DESIGN SYSTEM — identique à toutes les pages du projet
+       ================================================================ */
+    :root {
+      --bg:          #0B1120;
+      --bg-2:        #111A2E;
+      --bg-3:        #18243D;
+      --ink:         #EAEEF7;
+      --muted:       #8A99B5;
+      --faint:       #5A6B8C;
+      --amber:       #F0A93B;
+      --amber-dim:   #B57E2C;
+      --cyan:        #5FC9D6;
+      --line:        rgba(255,255,255,0.08);
+      --line-strong: rgba(255,255,255,0.14);
+      --display: 'Space Grotesk', system-ui, sans-serif;
+      --body:    'Inter',         system-ui, sans-serif;
+      --mono:    'IBM Plex Mono', ui-monospace, monospace;
+    }
+
+    /* ── Reset ───────────────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    a { color: inherit; text-decoration: none; }
+    a, button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+
+    /* ── Corps ───────────────────────────────────────────────────────── */
+    body {
+      font-family: var(--body);
+      background:
+        radial-gradient(1200px 700px at 78% -10%, rgba(95,201,214,0.07),  transparent 60%),
+        radial-gradient(900px  600px at 10%  5%,  rgba(240,169,59,0.06),  transparent 55%),
+        var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      padding: 0 20px 80px;
+    }
+
+    .wrap { max-width: 880px; margin: 0 auto; }
+
+    /* ── Champ d'étoiles ─────────────────────────────────────────────── */
+    .stars { position: fixed; inset: 0; z-index: -1; overflow: hidden; }
+    .stars i {
+      position: absolute;
+      border-radius: 50%;
+      background: #fff; opacity: .5;
+      animation: tw 4s ease-in-out infinite;
+    }
+    @keyframes tw { 0%,100%{opacity:.15} 50%{opacity:.7} }
+
+    /* ================================================================
+       BARRE DE NAVIGATION PERSISTANTE
+       ================================================================ */
+    nav.topbar {
+      display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 22px 0 0;
+    }
+    nav.topbar a {
+      font-family: var(--mono); font-size: 12px; color: var(--muted);
+      padding: 10px 14px;
+      min-height: 44px;
+      border-radius: 6px; border: 1px solid transparent;
+      transition: color .15s ease, border-color .15s ease;
+    }
+    nav.topbar a:hover         { color: var(--ink); border-color: var(--line); }
+    nav.topbar a[aria-current] { color: var(--amber); border-color: var(--amber-dim); }
+    nav.topbar .sep            { font-family: var(--mono); font-size: 12px; color: var(--faint); }
+
+    /* ── En-tête ─────────────────────────────────────────────────────── */
+    header { padding: 48px 0 28px; border-bottom: 1px solid var(--line); }
+    .eyebrow {
+      font-family: var(--mono); font-size: 12px; letter-spacing: .22em;
+      text-transform: uppercase; color: var(--amber); margin-bottom: 16px;
+    }
+    h1 {
+      font-family: var(--display); font-weight: 700;
+      font-size: clamp(28px, 6vw, 46px); line-height: 1.04; letter-spacing: -.02em;
+    }
+    h1 span {
+      color: var(--muted); display: block; font-weight: 500;
+      font-size: clamp(14px, 3vw, 18px); margin-top: 12px;
+    }
+
+    /* ── Sections ────────────────────────────────────────────────────── */
+    section { padding: 54px 0 0; }
+    .sec-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 26px; }
+    .sec-num  { font-family: var(--mono); color: var(--amber-dim); font-size: 13px; }
+    h2 {
+      font-family: var(--display); font-weight: 600;
+      font-size: clamp(22px, 4.4vw, 30px); letter-spacing: -.01em;
+    }
+    .lede { color: var(--muted); max-width: 60ch; margin-top: -14px; margin-bottom: 26px; font-size: 15px; }
+
+    /* ================================================================
+       SCHÉMA BAGUE DE ZOOM
+       Boîte contenant le SVG et les étapes explicatives.
+       ================================================================ */
+    .ring-wrap {
+      background: var(--bg-2);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 28px 22px;
+    }
+
+    /* Conteneur scrollable : le SVG ne rétrécit pas en dessous de 500 px */
+    /* Sur mobile (Nothing Phone 3 : ~372 px de contenu) → scroll horizontal */
+    .ring-svg-scroll {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch; /* scroll fluide sur iOS */
+      border-radius: 10px;
+      /* Indication discrète qu'il y a du contenu à droite sur petit écran */
+      background: linear-gradient(90deg, transparent 85%, rgba(240,169,59,0.06));
+    }
+    .ring-svg {
+      display: block;
+      height: auto;
+      width: 100%;
+      min-width: 520px; /* empêche le SVG de descendre sous 520 px → textes lisibles */
+    }
+
+    /* ── Étapes pas à pas (sous le schéma) ───────────────────────────── */
+    .ring-steps { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 24px; }
+
+    .ring-steps .step { display: flex; gap: 14px; align-items: flex-start; }
+
+    /* Numéro d'étape dans un cercle amber */
+    .ring-steps .n {
+      font-family: var(--mono); font-size: 12px; color: var(--amber);
+      border: 1px solid var(--amber-dim); border-radius: 50%;
+      width: 26px; height: 26px;
+      display: grid; place-items: center;
+      flex: 0 0 26px; /* empêche le cercle de se rétrécir */
+    }
+
+    /* Texte de l'étape */
+    .ring-steps .step p { font-size: 14px; color: var(--muted); }
+    .ring-steps .step p b { color: var(--ink); font-weight: 600; }
+
+    /* ── Encadré d'astuce (note complémentaire) ──────────────────────── */
+    .info-box {
+      margin-top: 28px;
+      background: rgba(95,201,214,0.06);
+      border: 1px solid rgba(95,201,214,0.2);
+      border-radius: 12px;
+      padding: 16px 20px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .info-box b { color: var(--ink); }
+    .info-box .label {
+      font-family: var(--mono); font-size: 10px; letter-spacing: .18em;
+      text-transform: uppercase; color: var(--cyan); margin-bottom: 8px;
+    }
+
+    /* ── Pied de page ────────────────────────────────────────────────── */
+    footer { margin-top: 60px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--faint); font-family: var(--mono); }
+
+    /* ── Responsive ──────────────────────────────────────────────────── */
+    @media (max-width: 640px) { header { padding-top: 36px; } }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Champ d'étoiles décoratif -->
+<div class="stars" id="stars" aria-hidden="true"></div>
+
+<div class="wrap">
+
+  <!-- ================================================================
+       BARRE DE NAVIGATION
+       ================================================================ -->
+  <nav class="topbar" aria-label="Navigation principale">
+    <a href="index.html">← 600D</a>
+    <span class="sep" aria-hidden="true">/</span>
+    <a href="regle-des-500-nuit.html">Règle des 500 & Nuit</a>
+    <span class="sep" aria-hidden="true">/</span>
+    <a href="bague-de-zoom.html" aria-current="page">Bague de zoom</a>
+    <span class="sep" aria-hidden="true">/</span>
+    <a href="reglages-par-genre.html">Réglages par genre</a>
+  </nav>
+
+  <!-- En-tête de page -->
+  <header>
+    <div class="eyebrow">Canon 600D · William H.</div>
+    <h1>Lire la bague de zoom
+      <span>Repérer et régler sa focale sur le terrain en un coup d'œil</span>
+    </h1>
+  </header>
+
+  <!-- ================================================================
+       SECTION 01 — SCHÉMA EF-S 18–55 mm
+       SVG représentant le fût de l'objectif vu de face (en coupe).
+       L'objectif 18–55 est choisi car c'est le plus utilisé au quotidien.
+       ================================================================ -->
+  <section aria-labelledby="titre-zoom1855">
+
+    <div class="sec-head">
+      <span class="sec-num" aria-hidden="true">01</span>
+      <h2 id="titre-zoom1855">EF-S 18–55 mm — Schéma de la bague</h2>
+    </div>
+
+    <p class="lede">
+      Sur le 18–55 mm, les chiffres gravés sur la bague de zoom sont les focales.
+      Tourne la bague jusqu'à aligner le chiffre voulu sur le trait repère blanc du boîtier.
+    </p>
+
+    <!-- Boîte du schéma SVG + étapes -->
+    <div class="ring-wrap">
+
+      <!-- ==============================================================
+           SVG — Schéma bague de zoom EF-S 18–55 mm
+           Dimensions logiques : 600 × 150 px (adaptées via viewBox)
+           Éléments :
+             · Fût gris foncé (corps de l'objectif)
+             · Stries de molette (knurling) aux extrémités
+             · Trait repère amber fixe (sur le boîtier, ne tourne pas)
+             · Chiffres de focale sur la bague (tournent avec la bague)
+             · La focale 35 est en amber → c'est celle alignée sur le repère
+           ============================================================== -->
+      <!-- Wrapper scrollable : maintient le SVG à sa taille native sur mobile -->
+      <div class="ring-svg-scroll">
+      <svg class="ring-svg"
+           viewBox="0 0 600 150"
+           role="img"
+           aria-label="Schéma de la bague de zoom EF-S 18–55 mm : la focale 35 mm est alignée sur le trait repère amber">
+
+        <!-- Fût de l'objectif (corps cylindrique) -->
+        <rect x="20" y="55" width="560" height="58" rx="8"
+              fill="#18243D" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+
+        <!-- Stries knurling à gauche du fût (zone de préhension) -->
+        <g stroke="rgba(255,255,255,0.06)" stroke-width="2">
+          <line x1="40"  y1="60" x2="40"  y2="108"/>
+          <line x1="55"  y1="60" x2="55"  y2="108"/>
+          <line x1="70"  y1="60" x2="70"  y2="108"/>
+        </g>
+        <!-- Stries knurling à droite du fût -->
+        <g stroke="rgba(255,255,255,0.06)" stroke-width="2">
+          <line x1="520" y1="60" x2="520" y2="108"/>
+          <line x1="535" y1="60" x2="535" y2="108"/>
+          <line x1="550" y1="60" x2="550" y2="108"/>
+        </g>
+
+        <!-- ── Trait repère fixe (gravé sur le boîtier) ──────────── -->
+        <!-- La flèche amber pointe vers le bas et ne bouge pas.      -->
+        <!-- C'est la bague qui tourne sous elle.                      -->
+        <line x1="300" y1="20" x2="300" y2="50" stroke="#F0A93B" stroke-width="3"/>
+        <!-- Pointe de la flèche -->
+        <polygon points="300,50 294,40 306,40" fill="#F0A93B"/>
+        <!-- Étiquette "repère" au-dessus de la flèche -->
+        <text x="300" y="16"
+              fill="#F0A93B"
+              font-family="IBM Plex Mono, monospace"
+              font-size="11"
+              text-anchor="middle">repère</text>
+
+        <!-- ── Chiffres de focale gravés sur la bague ─────────────── -->
+        <!-- Ces chiffres "bougent" quand on tourne la bague.          -->
+        <!-- Le chiffre en amber (35) est celui actuellement aligné.   -->
+        <g font-family="Space Grotesk, sans-serif"
+           font-weight="600" font-size="20"
+           fill="#EAEEF7" text-anchor="middle">
+          <text x="120" y="92">18</text>   <!-- grand angle max  -->
+          <text x="225" y="92">24</text>   <!-- position large   -->
+          <text x="300" y="92" fill="#F0A93B">35</text>  <!-- ← aligné sur le repère -->
+          <text x="390" y="92">50</text>   <!-- position portrait-->
+          <text x="480" y="92">55</text>   <!-- zoom max         -->
+        </g>
+
+        <!-- Petits traits de graduation sous les chiffres -->
+        <g stroke="rgba(255,255,255,0.25)" stroke-width="1.5">
+          <line x1="120" y1="100" x2="120" y2="108"/>
+          <line x1="225" y1="100" x2="225" y2="108"/>
+          <!-- Graduation active en amber (alignée avec le repère) -->
+          <line x1="300" y1="100" x2="300" y2="108" stroke="#F0A93B" stroke-width="2"/>
+          <line x1="390" y1="100" x2="390" y2="108"/>
+          <line x1="480" y1="100" x2="480" y2="108"/>
+        </g>
+
+        <!-- Légende sous le schéma -->
+        <text x="300" y="138"
+              fill="#8A99B5"
+              font-family="IBM Plex Mono, monospace"
+              font-size="12"
+              text-anchor="middle">ici la bague est réglée sur 35 mm</text>
+
+      </svg><!-- /svg -->
+      </div><!-- /.ring-svg-scroll -->
+
+      <!-- ── Étapes pas à pas ──────────────────────────────────────── -->
+      <ol class="ring-steps" aria-label="Comment régler la bague de zoom">
+
+        <!-- Étape 1 : geste physique -->
+        <li class="step">
+          <span class="n" aria-hidden="true">1</span>
+          <p>
+            <b>Tourne la bague de zoom</b> (la large, près de l'avant de l'objectif)
+            jusqu'à amener le chiffre voulu en face du trait repère amber / blanc.
+          </p>
+        </li>
+
+        <!-- Étape 2 : sens des valeurs extrêmes -->
+        <li class="step">
+          <span class="n" aria-hidden="true">2</span>
+          <p>
+            Le <b>18</b> = le plus grand angle (large, paysage, intérieur)
+            · le <b>55</b> = le plus serré (rapproche le sujet, portrait).
+            Le 24 et 35 sont des positions intermédiaires polyvalentes.
+          </p>
+        </li>
+
+        <!-- Étape 3 : extension au 55–250 mm -->
+        <li class="step">
+          <span class="n" aria-hidden="true">3</span>
+          <p>
+            Même logique sur le <b>55–250 mm</b> : repères 55 · 100 · 135 · 200 · 250.
+            Le <b>250</b> est la portée maximale, idéal pour les animaux et les sujets lointains.
+          </p>
+        </li>
+
+      </ol><!-- /.ring-steps -->
+
+      <!-- Encadré complémentaire : astuce terrain -->
+      <div class="info-box" role="note">
+        <div class="label">Astuce terrain</div>
+        Pour les <b>portraits</b>, règle le 18–55 sur 35 mm ou passe au 55–250 @ 100 mm :
+        la compression de perspective sera bien plus flatteuse qu'à 18 mm (qui déforme les visages au premier plan).
+      </div>
+
+    </div><!-- /.ring-wrap -->
+  </section>
+
+  <!-- Pied de page avec lien retour -->
+  <footer>
+    Carnet personnel · Canon EOS 600D · William H. ·
+    <a href="index.html" style="color:var(--amber)">← Canon 600D</a>
+  </footer>
+
+</div><!-- /.wrap -->
+
+<!-- ================================================================
+     JAVASCRIPT — Génération du champ d'étoiles (décoratif)
+     Pas de calculateur sur cette page.
+     ================================================================ -->
+<script>
+  (function () {
+    const container = document.getElementById('stars');
+    let html = '';
+    for (let i = 0; i < 70; i++) {
+      const x     = (Math.random() * 100).toFixed(2);
+      const y     = (Math.random() * 100).toFixed(2);
+      const delay = (Math.random() * 4).toFixed(1);
+      const size  = (Math.random() * 1.5 + 0.5).toFixed(1);
+      html += `<i style="left:${x}%;top:${y}%;width:${size}px;height:${size}px;animation-delay:${delay}s"></i>`;
+    }
+    container.innerHTML = html;
+  })();
+</script>
+
+</body>
+</html>
