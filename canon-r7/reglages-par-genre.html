@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <!-- ================================================================
+       canon-r7/reglages-par-genre.html
+       Carnet de terrain — Canon EOS R7
+       Utilisateur : William H.
+
+       Contenu de cette page (antisèche de terrain) :
+         01 · Portrait   — EF 50 f/1,8 · ou 55–250 à ~135 mm
+         02 · Paysage    — EF-S 18–55 à 18 mm · ou 55–250 (compression)
+         03 · Nuit       — EF 50 f/1,8 · ville, marchés de Noël, N&B
+         04 · Étoiles    — EF-S 18–55 à 18 mm + calculateur NPF / règle des 500
+         05 · Animalier  — EF-S 55–250 à 250 mm
+              └ Oiseaux : posé · en vol · dans les branches
+         06 · Immobilier — EF-S 18–55 à 18 mm (futur 10–18) · bracketing
+         07 · Réglages de base du R7 (à faire une fois)
+
+       Matériel : R7 + bague EF-EOS R + EF-S 18–55 · EF 50 · EF-S 55–250
+       Pixel du R7 : 22,3 mm / 6960 px ≈ 3,2 µm (utilisé par la règle NPF)
+
+       Navigation :
+         ← Accueil R7 : index.html
+         ← Sélection  : ../index.html
+       ================================================================ -->
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Réglages par genre — Canon R7 · William H.</title>
+
+  <!-- ── Google Fonts ─────────────────────────────────────────────── -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ================================================================
+       DESIGN SYSTEM — identique à toutes les pages du projet
+       ================================================================ */
+    :root {
+      --bg:          #0B1120;
+      --bg-2:        #111A2E;
+      --bg-3:        #18243D;
+      --ink:         #EAEEF7;
+      --muted:       #8A99B5;
+      --faint:       #5A6B8C;
+      --amber:       #F0A93B;
+      --amber-dim:   #B57E2C;
+      --cyan:        #5FC9D6;
+      --line:        rgba(255,255,255,0.08);
+      --line-strong: rgba(255,255,255,0.14);
+      --display: 'Space Grotesk', system-ui, sans-serif;
+      --body:    'Inter',         system-ui, sans-serif;
+      --mono:    'IBM Plex Mono', ui-monospace, monospace;
+    }
+
+    /* ── Reset ───────────────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    a { color: inherit; text-decoration: none; }
+    a, button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+
+    /* ── Corps ───────────────────────────────────────────────────────── */
+    body {
+      font-family: var(--body);
+      background:
+        radial-gradient(1200px 700px at 78% -10%, rgba(95,201,214,0.07),  transparent 60%),
+        radial-gradient(900px  600px at 10%  5%,  rgba(240,169,59,0.06),  transparent 55%),
+        var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      padding: 0 20px 80px;
+    }
+
+    .wrap { max-width: 880px; margin: 0 auto; }
+
+    /* ── Champ d'étoiles ─────────────────────────────────────────────── */
+    .stars { position: fixed; inset: 0; z-index: -1; overflow: hidden; }
+    .stars i {
+      position: absolute; border-radius: 50%;
+      background: #fff; opacity: .5;
+      animation: tw 4s ease-in-out infinite;
+    }
+    @keyframes tw { 0%,100%{opacity:.15} 50%{opacity:.7} }
+
+    /* ================================================================
+       BARRE DE NAVIGATION PERSISTANTE
+       ================================================================ */
+    nav.topbar {
+      display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 22px 0 0;
+    }
+    nav.topbar a {
+      font-family: var(--mono); font-size: 12px; color: var(--muted);
+      padding: 10px 14px; min-height: 44px;
+      border-radius: 6px; border: 1px solid transparent;
+      transition: color .15s ease, border-color .15s ease;
+    }
+    nav.topbar a:hover         { color: var(--ink); border-color: var(--line); }
+    nav.topbar a[aria-current] { color: var(--amber); border-color: var(--amber-dim); }
+    nav.topbar .sep            { font-family: var(--mono); font-size: 12px; color: var(--faint); }
+
+    /* ── En-tête ─────────────────────────────────────────────────────── */
+    header { padding: 48px 0 28px; border-bottom: 1px solid var(--line); }
+    .eyebrow {
+      font-family: var(--mono); font-size: 12px; letter-spacing: .22em;
+      text-transform: uppercase; color: var(--amber); margin-bottom: 16px;
+    }
+    h1 {
+      font-family: var(--display); font-weight: 700;
+      font-size: clamp(28px, 6vw, 46px); line-height: 1.04; letter-spacing: -.02em;
+    }
+    h1 span {
+      color: var(--muted); display: block; font-weight: 500;
+      font-size: clamp(14px, 3vw, 18px); margin-top: 12px;
+    }
+
+    /* ── Sommaire rapide (puces cliquables vers chaque genre) ────────── */
+    .jump { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+    .jump a {
+      font-family: var(--mono); font-size: 12px; color: var(--muted);
+      background: var(--bg-2); border: 1px solid var(--line);
+      padding: 9px 12px; min-height: 40px; border-radius: 8px;
+      display: inline-flex; align-items: center; gap: 6px;
+      transition: color .15s ease, border-color .15s ease;
+    }
+    .jump a:hover { color: var(--ink); border-color: var(--amber-dim); }
+
+    /* ── Sections ────────────────────────────────────────────────────── */
+    section { padding: 54px 0 0; scroll-margin-top: 16px; }
+    .sec-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 26px; }
+    .sec-num  { font-family: var(--mono); color: var(--amber-dim); font-size: 13px; }
+    h2 { font-family: var(--display); font-weight: 600; font-size: clamp(22px,4.4vw,30px); letter-spacing: -.01em; }
+    .lede { color: var(--muted); max-width: 62ch; margin-top: -14px; margin-bottom: 26px; font-size: 15px; }
+
+    /* Sous-titre de sous-section (ex. Oiseaux dans Animalier) */
+    .sub-head {
+      display: flex; align-items: center; gap: 10px;
+      margin: 34px 0 16px; padding-top: 22px; border-top: 1px dashed var(--line-strong);
+    }
+    .sub-head h3 { font-family: var(--display); font-weight: 600; font-size: 20px; }
+    .sub-head .tag {
+      font-family: var(--mono); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase;
+      color: var(--cyan); border: 1px solid rgba(95,201,214,0.35); border-radius: 5px; padding: 3px 7px;
+    }
+
+    /* ================================================================
+       GRILLE DE CARTES
+       2 colonnes sur desktop, 3 pour les oiseaux, 1 colonne sur mobile.
+       ================================================================ */
+    .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .cards.three { grid-template-columns: repeat(3, 1fr); }
+
+    /* ── Carte individuelle ───────────────────────────────────────────── */
+    .card {
+      background: var(--bg-2);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 22px 20px;
+      transition: transform .2s ease, border-color .2s ease;
+      position: relative; overflow: hidden;
+    }
+    .card:hover { transform: translateY(-3px); border-color: var(--line-strong); }
+    .card .ic  { font-size: 22px; line-height: 1; }
+    .card h3   { font-family: var(--display); font-weight: 600; font-size: 19px; margin: 12px 0 3px; }
+    .card .obj { font-family: var(--mono); font-size: 11px; color: var(--cyan); letter-spacing: .04em; margin-bottom: 16px; }
+
+    /* ── Tableau des specs : clé à gauche, valeur à droite ────────────── */
+    .specs { display: grid; gap: 0; }
+    .specs div {
+      display: flex; justify-content: space-between; gap: 10px;
+      padding: 7px 0; border-top: 1px solid var(--line); font-size: 13px;
+    }
+    .specs div:first-child { border-top: none; }
+    .specs .k { color: var(--faint); font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; align-self: center; flex: 0 0 auto; }
+    .specs .v { font-family: var(--mono); color: var(--ink); font-weight: 500; text-align: right; }
+    .specs .v.amber { color: var(--amber); }
+
+    /* Astuce pratique avec bordure gauche amber */
+    .tip { margin-top: 14px; font-size: 12.5px; color: var(--muted); border-left: 2px solid var(--amber-dim); padding-left: 11px; }
+    .tip b { color: var(--ink); font-weight: 600; }
+
+    /* Liste de contrôle (immobilier, réglages de base) */
+    .check { list-style: none; margin-top: 14px; display: grid; gap: 6px; }
+    .check li { font-size: 13px; color: var(--muted); padding-left: 22px; position: relative; }
+    .check li::before { content: "▢"; position: absolute; left: 0; color: var(--amber-dim); font-family: var(--mono); }
+    .check li b { color: var(--ink); font-weight: 600; }
+
+    /* Carte large (pleine largeur de la grille) */
+    .card.wide { grid-column: 1 / -1; }
+
+    /* ================================================================
+       CALCULATEUR ÉTOILES — NPF + règle des 500
+       ================================================================ */
+    .calc {
+      background: linear-gradient(180deg, var(--bg-2) 0%, var(--bg-2) 60%, #0d1426 100%);
+      border: 1px solid var(--line-strong);
+      border-radius: 18px;
+      padding: 28px 24px 24px;
+      margin-top: 16px;
+    }
+    .readout {
+      background: #070C16;
+      border: 1px solid rgba(240,169,59,0.25);
+      border-radius: 12px;
+      padding: 20px 22px;
+      text-align: center;
+      box-shadow: inset 0 0 40px rgba(240,169,59,0.06);
+      position: relative; overflow: hidden;
+    }
+    .readout::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .4;
+      background: repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(0,0,0,0.18) 3px, rgba(0,0,0,0.18) 4px);
+    }
+    .readout .label { font-family: var(--mono); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--faint); }
+    .readout .big {
+      font-family: var(--mono); font-weight: 600;
+      font-size: clamp(44px, 12vw, 68px); line-height: 1; color: var(--amber);
+      text-shadow: 0 0 22px rgba(240,169,59,0.45); margin: 6px 0 4px;
+    }
+    .readout .big small { font-size: .34em; color: var(--amber-dim); }
+    .readout .sub { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+    .readout .sub b { color: var(--cyan); font-weight: 500; }
+
+    .slider-row { margin-top: 24px; }
+    .slider-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
+    .slider-top .ttl { font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+    .slider-top .val { font-family: var(--mono); font-weight: 600; color: var(--ink); font-size: 18px; }
+    .slider-top .val b { color: var(--amber); }
+
+    input[type=range] {
+      -webkit-appearance: none; appearance: none;
+      width: 100%; height: 4px; border-radius: 4px;
+      background: linear-gradient(90deg, var(--amber) var(--fill, 0%), #243149 var(--fill, 0%));
+      outline: none; cursor: pointer;
+    }
+    input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 22px; height: 22px; border-radius: 50%;
+      background: var(--amber); border: 3px solid #0B1120; cursor: pointer;
+      box-shadow: 0 0 0 1px var(--amber), 0 0 14px rgba(240,169,59,0.6);
+    }
+    input[type=range]::-moz-range-thumb {
+      width: 18px; height: 18px; border-radius: 50%;
+      background: var(--amber); border: 3px solid #0B1120; cursor: pointer;
+      box-shadow: 0 0 14px rgba(240,169,59,0.6);
+    }
+
+    /* Boutons de raccourci (focales et ouvertures) */
+    .ticks { display: flex; flex-wrap: wrap; gap: 14px 18px; margin-top: 12px; }
+    .ticks .grp { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .ticks .lens-lbl { font-family: var(--mono); font-size: 10px; color: var(--faint); letter-spacing: .1em; }
+    .ticks button {
+      font-family: var(--mono); font-size: 12px; color: var(--muted);
+      background: transparent; border: 1px solid var(--line); border-radius: 6px;
+      padding: 11px 13px; min-height: 44px; cursor: pointer; transition: all .15s ease;
+    }
+    .ticks button:hover,
+    .ticks button:focus-visible { color: var(--ink); border-color: var(--amber-dim); }
+    .ticks button.on { color: var(--bg); background: var(--amber); border-color: var(--amber); font-weight: 600; }
+
+    .note { font-size: 13px; color: var(--muted); margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
+    .note b { color: var(--ink); font-weight: 600; }
+
+    /* ── Pied de page ────────────────────────────────────────────────── */
+    footer { margin-top: 60px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--faint); font-family: var(--mono); }
+
+    /* ── Responsive ──────────────────────────────────────────────────── */
+    @media (max-width: 760px) {
+      .cards.three { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      header { padding-top: 36px; }
+      .cards { grid-template-columns: 1fr; }
+      .calc { padding: 20px 16px 18px; }
+      .readout { padding: 18px 14px; }
+    }
+    @media (hover: none) and (pointer: coarse) {
+      input[type=range]::-webkit-slider-thumb { width: 32px; height: 32px; }
+      input[type=range]::-moz-range-thumb { width: 28px; height: 28px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Champ d'étoiles décoratif -->
+<div class="stars" id="stars" aria-hidden="true"></div>
+
+<div class="wrap">
+
+  <!-- ================================================================
+       BARRE DE NAVIGATION
+       ================================================================ -->
+  <nav class="topbar" aria-label="Navigation principale">
+    <a href="index.html">← R7</a>
+    <span class="sep" aria-hidden="true">/</span>
+    <a href="reglages-par-genre.html" aria-current="page">Réglages par genre</a>
+    <span class="sep" aria-hidden="true">/</span>
+    <a href="CanonR7.md">Fiche R7</a>
+  </nav>
+
+  <!-- En-tête de page -->
+  <header>
+    <div class="eyebrow">Canon R7 · William H.</div>
+    <h1>Réglages par genre
+      <span>Points de départ Mode / Ouverture / ISO / Vitesse / AF pour chaque situation</span>
+    </h1>
+
+    <!-- Sommaire rapide : accès direct à chaque genre sur le terrain -->
+    <nav class="jump" aria-label="Aller à un genre">
+      <a href="#portrait">👤 Portrait</a>
+      <a href="#paysage">🏔️ Paysage</a>
+      <a href="#nuit">🏮 Nuit</a>
+      <a href="#etoiles">🌌 Étoiles</a>
+      <a href="#animalier">🦊 Animalier</a>
+      <a href="#oiseaux">🐦 Oiseaux</a>
+      <a href="#immobilier">🏠 Immobilier</a>
+      <a href="#base">⚙️ Réglages de base</a>
+    </nav>
+  </header>
+
+  <!-- ================================================================
+       01 · PORTRAIT  ·  02 · PAYSAGE
+       ================================================================ -->
+  <section aria-labelledby="titre-pp">
+    <div class="sec-head">
+      <span class="sec-num" aria-hidden="true">01–02</span>
+      <h2 id="titre-pp">Portrait & paysage</h2>
+    </div>
+    <p class="lede">
+      Points de départ pensés pour le R7 et tes objectifs EF / EF-S (cadrage ×1,6).
+      À ajuster selon la lumière, mais ces bases t'évitent les ratés.
+    </p>
+
+    <div class="cards">
+
+      <!-- ============================================================
+           CARTE : Portrait
+           EF 50 f/1,8 = 80 mm équivalent, la focale portrait idéale.
+           ============================================================ -->
+      <article class="card" id="portrait" aria-label="Fiche réglages Portrait">
+        <div class="ic">👤</div>
+        <h3>Portrait</h3>
+        <div class="obj">EF 50 f/1,8 (≈ 80 mm) · ou 55–250 à ~135 mm</div>
+        <div class="specs" role="list" aria-label="Paramètres portrait">
+          <div role="listitem"><span class="k">Mode</span><span class="v">Av</span></div>
+          <!-- f/2–2,8 : bokeh tout en gardant les deux yeux nets -->
+          <div role="listitem"><span class="k">Ouverture</span><span class="v amber">f/2 – f/2,8 (zoom f/5,6)</span></div>
+          <div role="listitem"><span class="k">ISO</span><span class="v">auto · 100 – 800</span></div>
+          <div role="listitem"><span class="k">Vitesse</span><span class="v">≥ 1/200</span></div>
+          <!-- Détection des yeux du R7 : le collimateur suit l'œil le plus proche -->
+          <div role="listitem"><span class="k">Mise au pt</span><span class="v">Servo · détection œil</span></div>
+        </div>
+        <p class="tip">
+          Éloigne la personne du fond (3 m ou plus) pour un flou crémeux.
+          À f/1,8, une seule paupière nette : <b>ferme à f/2,8</b> si le visage est de trois quarts.
+        </p>
+      </article>
+
+      <!-- ============================================================
+           CARTE : Paysage
+           18 mm = 29 mm équivalent. Sur 32,5 Mpx, la diffraction se voit
+           dès f/11 : rester à f/7,1–f/8.
+           ============================================================ -->
+      <article class="card" id="paysage" aria-label="Fiche réglages Paysage">
+        <div class="ic">🏔️</div>
+        <h3>Paysage</h3>
+        <div class="obj">EF-S 18–55 à 18 mm · ou 55–250 pour compresser</div>
+        <div class="specs" role="list" aria-label="Paramètres paysage">
+          <div role="listitem"><span class="k">Mode</span><span class="v">Av</span></div>
+          <div role="listitem"><span class="k">Ouverture</span><span class="v amber">f/7,1 – f/8</span></div>
+          <div role="listitem"><span class="k">ISO</span><span class="v">100</span></div>
+          <div role="listitem"><span class="k">Vitesse</span><span class="v">auto · trépied si lente</span></div>
+          <div role="listitem"><span class="k">Mise au pt</span><span class="v">One Shot · 1/3 de la scène</span></div>
+        </div>
+        <p class="tip">
+          <b>Pas au-delà de f/11</b> : sur 32,5 Mpx la diffraction ramollit l'image.
+          Sur trépied : retardateur 2 s et stabilisation coupée.
+          Au 55–250, une vue de haut (ville, vallée) gagne en profondeur grâce à la compression.
+        </p>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ================================================================
+       03 · NUIT (ville, marchés de Noël, rue)  ·  04 · ÉTOILES
+       ================================================================ -->
+  <section aria-labelledby="titre-nuit">
+    <div class="sec-head">
+      <span class="sec-num" aria-hidden="true">03–04</span>
+      <h2 id="titre-nuit">Nuit & étoiles</h2>
+    </div>
+
+    <div class="cards">
+
+      <!-- ============================================================
+           CARTE : Nuit en ville / marchés de Noël (à main levée)
+           ============================================================ -->
+      <article class="card" id="nuit" aria-label="Fiche réglages Nuit en ville">
+        <div class="ic">🏮</div>
+        <h3>Nuit · ville & marchés</h3>
+        <div class="obj">EF 50 f/1,8 · à main levée</div>
+        <div class="specs" role="list" aria-label="Paramètres nuit">
+          <div role="listitem"><span class="k">Mode</span><span class="v">Av ou M + ISO auto</span></div>
+          <div role="listitem"><span class="k">Ouverture</span><span class="v amber">f/1,8 – f/2,8</span></div>
+          <div role="listitem"><span class="k">ISO</span><span class="v">auto · max 6400</span></div>
+          <!-- 1/100 pour les gens ; la stabilisation permet 1/15 sur un décor fixe -->
+          <div role="listitem"><span class="k">Vitesse</span><span class="v">≥ 1/100 (décor : 1/15)</span></div>
+          <div role="listitem"><span class="k">Expo</span><span class="v">−0,3 à −0,7 IL</span></div>
+          <div role="listitem"><span class="k">Obturateur</span><span class="v">méca / 1er rideau élec.</span></div>
+        </div>
+        <p class="tip">
+          Sous-expose un peu pour garder le détail des ampoules.
+          Pour ton <b>noir et blanc</b> : style d'image Monochrome en JPEG, le RAW reste en couleur.
+          L'obturateur électronique fait des bandes avec les LED.
+        </p>
+      </article>
+
+      <!-- ============================================================
+           CARTE : Étoiles / Voie lactée (trépied)
+           Temps de pose : voir le calculateur juste en dessous.
+           ============================================================ -->
+      <article class="card" id="etoiles" aria-label="Fiche réglages Étoiles">
+        <div class="ic">🌌</div>
+        <h3>Étoiles & Voie lactée</h3>
+        <div class="obj">EF-S 18–55 à 18 mm · trépied</div>
+        <div class="specs" role="list" aria-label="Paramètres étoiles">
+          <div role="listitem"><span class="k">Mode</span><span class="v">M</span></div>
+          <div role="listitem"><span class="k">Ouverture</span><span class="v amber">f/3,5 (pleine ouv.)</span></div>
+          <div role="listitem"><span class="k">ISO</span><span class="v">3200 – 6400</span></div>
+          <div role="listitem"><span class="k">Vitesse</span><span class="v amber">~12 s (calculateur)</span></div>
+          <div role="listitem"><span class="k">Mise au pt</span><span class="v">MF · loupe ×10 étoile</span></div>
+          <div role="listitem"><span class="k">Balance</span><span class="v">3800 – 4200 K</span></div>
+        </div>
+        <p class="tip">
+          Stabilisation <b>coupée</b>, retardateur 2 s, RAW.
+          Mise au point : loupe ×10 sur l'étoile la plus brillante, bague jusqu'à ce qu'elle soit la plus petite possible.
+          Loin des villes, sans lune.
+        </p>
+      </article>
+
+    </div>
+
+    <!-- ── Calculateur : temps de pose max sans filé d'étoiles ──────── -->
+    <!-- Règle NPF simplifiée : t = (35 × N + 30 × p) / f              -->
+    <!--   N = ouverture, p = pixel en µm (R7 ≈ 3,2), f = focale réelle -->
+    <!-- Règle des 500 : t = 500 / (f × 1,6) — trop large sur 32,5 Mpx  -->
+    <div class="calc">
+      <div class="readout" role="status" aria-live="polite" aria-label="Résultat du calculateur">
+        <div class="label">Pose max · étoiles ponctuelles (NPF)</div>
+        <div class="big"><span id="out">12</span><small>s</small></div>
+        <div class="sub">
+          <span id="fdisp">18</span> mm à f/<span id="ndisp">3,5</span> · cadrage équivalent <b id="eff">29</b> mm
+          · règle des 500 : <b id="r500">17</b> s
+        </div>
+      </div>
+
+      <div class="slider-row">
+        <div class="slider-top">
+          <span class="ttl">Focale</span>
+          <span class="val"><b id="fval">18</b> mm</span>
+        </div>
+        <input type="range" id="focal" min="10" max="55" value="18" step="1"
+               aria-label="Sélectionner la focale en millimètres">
+
+        <!-- Raccourcis : focale + ouverture max de l'objectif -->
+        <div class="ticks" role="group" aria-label="Raccourcis par objectif">
+          <div class="grp">
+            <span class="lens-lbl" aria-hidden="true">18–55</span>
+            <button data-f="18" data-n="3.5" class="on" aria-pressed="true">18</button>
+            <button data-f="24" data-n="4"   aria-pressed="false">24</button>
+            <button data-f="35" data-n="4.5" aria-pressed="false">35</button>
+          </div>
+          <div class="grp">
+            <span class="lens-lbl" aria-hidden="true">EF 50</span>
+            <button data-f="50" data-n="1.8" aria-pressed="false">50</button>
+          </div>
+          <div class="grp">
+            <span class="lens-lbl" aria-hidden="true">futur 10–18</span>
+            <button data-f="10" data-n="4.5" aria-pressed="false">10</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="slider-row">
+        <div class="slider-top">
+          <span class="ttl">Ouverture</span>
+          <span class="val">f/<b id="nval">3,5</b></span>
+        </div>
+        <div class="ticks" role="group" aria-label="Ouverture">
+          <div class="grp" id="apertures">
+            <button data-n="1.8" aria-pressed="false">1,8</button>
+            <button data-n="2.8" aria-pressed="false">2,8</button>
+            <button data-n="3.5" class="on" aria-pressed="true">3,5</button>
+            <button data-n="4"   aria-pressed="false">4</button>
+            <button data-n="4.5" aria-pressed="false">4,5</button>
+            <button data-n="5.6" aria-pressed="false">5,6</button>
+          </div>
+        </div>
+      </div>
+
+      <p class="note" id="note" aria-live="polite"></p>
+    </div><!-- /.calc -->
+  </section>
+
+  <!-- ================================================================
+       05 · ANIMALIER  (+ sous-section Oiseaux)
+       ================================================================ -->
+  <section id="animalier" aria-labelledby="titre-anim">
+    <div class="sec-head">
+      <span class="sec-num" aria-hidden="true">05</span>
+      <h2 id="titre-anim">Animalier & oiseaux</h2>
+    </div>
+    <p class="lede">
+      Au 55–250 à 250 mm, tu cadres comme un 400 mm. Le flou de bougé et la distance sont
+      les deux causes principales d'images molles : monte la vitesse et rapproche-toi.
+    </p>
+
+    <div class="cards">
+      <!-- ============================================================
+           CARTE : Animalier (mammifères, animaux domestiques)
+           ============================================================ -->
+      <article class="card wide" aria-label="Fiche réglages Animalier">
+        <div class="ic">🦊</div>
+        <h3>Animalier · mammifères & animaux</h3>
+        <div class="obj">EF-S 55–250 à 250 mm (≈ 400 mm) · ou EF 50 pour les animaux proches</div>
+        <div class="specs" role="list" aria-label="Paramètres animalier">
+          <div role="listitem"><span class="k">Mode</span><span class="v">M + ISO auto (ou Tv)</span></div>
+          <div role="listitem"><span class="k">Ouverture</span><span class="v amber">f/5,6 – f/7,1</span></div>
+          <div role="listitem"><span class="k">ISO</span><span class="v">auto · max 6400</span></div>
+          <div role="listitem"><span class="k">Vitesse</span><span class="v amber">1/500 calme · 1/1000 actif</span></div>
+          <div role="listitem"><span class="k">Mise au pt</span><span class="v">Servo · détection animaux · œil</span></div>
+          <div role="listitem"><span class="k">Rafale</span><span class="v">H (15 i/s, méca)</span></div>
+        </div>
+        <p class="tip">
+          Mets-toi <b>à hauteur des yeux</b> de l'animal. En M + ISO auto, tu fixes vitesse et
+          ouverture, et le R7 ajuste l'ISO. Le bruit se rattrape au débruitage IA, le flou de bougé non.
+        </p>
+      </article>
+    </div>
+
+    <!-- ── Sous-section : Oiseaux ───────────────────────────────────── -->
+    <div class="sub-head" id="oiseaux">
+      <span aria-hidden="true">🐦</span>
+      <h3>Oiseaux</h3>
+      <span class="tag">sous-section</span>
+    </div>
+
+    <div class="cards three">
+
+      <!-- Oiseau posé -->
+      <article class="card" aria-label="Fiche réglages Oiseau posé">
+        <div class="ic">🪵</div>
+        <h3>Posé</h3>
+        <div class="obj">55–250 à 250 mm</div>
+        <div class="specs" role="list" aria-label="Paramètres oiseau posé">
+          <div role="listitem"><span class="k">Vitesse</span><span class="v amber">1/1000 (min 1/500)</span></div>
+          <div role="listitem"><span class="k">Ouverture</span><span class="v">f/5,6 – f/7,1</span></div>
+          <div role="listitem"><span class="k">Zone AF</span><span class="v">spot / zone 1</span></div>
+          <div role="listitem"><span class="k">Expo</span><span class="v">+0,3 à +1 IL (sombre)</span></div>
+        </div>
+        <p class="tip">
+          Corneilles et oiseaux noirs : surexpose de +0,7 IL pour garder le détail des plumes.
+          Vise <b>l'œil</b>.
+        </p>
+      </article>
+
+      <!-- Oiseau en vol -->
+      <article class="card" aria-label="Fiche réglages Oiseau en vol">
+        <div class="ic">🕊️</div>
+        <h3>En vol</h3>
+        <div class="obj">55–250 à 150–250 mm</div>
+        <div class="specs" role="list" aria-label="Paramètres oiseau en vol">
+          <div role="listitem"><span class="k">Vitesse</span><span class="v amber">1/2000 – 1/2500</span></div>
+          <div role="listitem"><span class="k">Ouverture</span><span class="v">f/5,6</span></div>
+          <div role="listitem"><span class="k">Zone AF</span><span class="v">zone large · détection</span></div>
+          <div role="listitem"><span class="k">Servo</span><span class="v">Case A</span></div>
+        </div>
+        <p class="tip">
+          Pour un envol : <b>pré-déclenchement RAW</b> (30 i/s, 0,5 s avant l'appui).
+          Sur ciel blanc, +1 IL. Dézoome un peu pour suivre plus facilement.
+        </p>
+      </article>
+
+      <!-- Oiseau dans les branches -->
+      <article class="card" aria-label="Fiche réglages Oiseau dans les branches">
+        <div class="ic">🌿</div>
+        <h3>Dans les branches</h3>
+        <div class="obj">55–250 à 250 mm</div>
+        <div class="specs" role="list" aria-label="Paramètres oiseau dans les branches">
+          <div role="listitem"><span class="k">Vitesse</span><span class="v amber">1/1000</span></div>
+          <div role="listitem"><span class="k">Zone AF</span><span class="v">spot</span></div>
+          <div role="listitem"><span class="k">Secours</span><span class="v">MF + focus peaking</span></div>
+          <div role="listitem"><span class="k">Obturateur</span><span class="v">méca / 1er rideau</span></div>
+        </div>
+        <p class="tip">
+          L'AF accroche les branches au premier plan : point <b>spot</b> sur l'oiseau,
+          ou retouche manuelle avec la bague. Les branches floues devant font un beau cadre naturel.
+        </p>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ================================================================
+       06 · IMMOBILIER / INTÉRIEUR
+       ================================================================ -->
+  <section id="immobilier" aria-labelledby="titre-immo">
+    <div class="sec-head">
+      <span class="sec-num" aria-hidden="true">06</span>
+      <h2 id="titre-immo">Immobilier & intérieur</h2>
+    </div>
+
+    <div class="cards">
+      <article class="card" aria-label="Fiche réglages Immobilier">
+        <div class="ic">🏠</div>
+        <h3>Pièce intérieure</h3>
+        <div class="obj">EF-S 18–55 à 18 mm (≈ 29 mm, limite) · idéal 10–18 mm</div>
+        <div class="specs" role="list" aria-label="Paramètres immobilier">
+          <div role="listitem"><span class="k">Mode</span><span class="v">Av ou M · trépied</span></div>
+          <div role="listitem"><span class="k">Ouverture</span><span class="v amber">f/8</span></div>
+          <div role="listitem"><span class="k">ISO</span><span class="v">100</span></div>
+          <div role="listitem"><span class="k">Bracketing</span><span class="v amber">AEB 3 vues · ±2 IL</span></div>
+          <div role="listitem"><span class="k">Déclenche</span><span class="v">retardateur 2 s</span></div>
+          <div role="listitem"><span class="k">Balance</span><span class="v">auto priorité blanc</span></div>
+        </div>
+        <p class="tip">
+          Fusionne les 3 vues en HDR ensuite (DPP4 : Outils → Outil HDR · darktable : « créer HDR »).
+          Évite le mode HDR intégré : il ne sort qu'un JPEG.
+        </p>
+      </article>
+
+      <article class="card" aria-label="Liste de contrôle immobilier">
+        <div class="ic">✅</div>
+        <h3>Avant de déclencher</h3>
+        <div class="obj">la liste qui fait « pro »</div>
+        <ul class="check">
+          <li><b>Verticales droites</b> : niveau électronique, boîtier bien à plat</li>
+          <li>Appareil à <b>1,2 – 1,5 m</b> de hauteur</li>
+          <li>Toutes les <b>lumières allumées</b>, volets ouverts</li>
+          <li>Pièce rangée : câbles, objets, plans de travail</li>
+          <li>Cadrer <b>depuis un coin</b> (volume) ou de face, centré</li>
+          <li>Murs blancs = blancs (pas jaunes, pas bleus)</li>
+          <li>Pas de ciel saturé ni de halos aux fenêtres</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================================================================
+       07 · RÉGLAGES DE BASE DU R7 (à faire une fois)
+       ================================================================ -->
+  <section id="base" aria-labelledby="titre-base">
+    <div class="sec-head">
+      <span class="sec-num" aria-hidden="true">07</span>
+      <h2 id="titre-base">Réglages de base du R7</h2>
+    </div>
+    <p class="lede">À régler une fois dans les menus, valable pour tous les genres.</p>
+
+    <div class="cards">
+      <article class="card" aria-label="Réglages image">
+        <div class="ic">💾</div>
+        <h3>Image & fichiers</h3>
+        <div class="specs" role="list" aria-label="Réglages image">
+          <div role="listitem"><span class="k">Qualité</span><span class="v">RAW + JPEG</span></div>
+          <div role="listitem"><span class="k">Cartes</span><span class="v">2 × SD UHS-II</span></div>
+          <div role="listitem"><span class="k">Balance</span><span class="v">auto priorité blanc</span></div>
+          <div role="listitem"><span class="k">Prio. hautes lum.</span><span class="v">désactivée</span></div>
+          <div role="listitem"><span class="k">Auto Lighting Opt.</span><span class="v">désactivé</span></div>
+        </div>
+      </article>
+
+      <article class="card" aria-label="Réglages prise de vue">
+        <div class="ic">🎛️</div>
+        <h3>Prise de vue</h3>
+        <div class="specs" role="list" aria-label="Réglages prise de vue">
+          <div role="listitem"><span class="k">ISO auto</span><span class="v">max 3200 – 6400</span></div>
+          <div role="listitem"><span class="k">Vitesse min.</span><span class="v">réglée (menu ISO auto)</span></div>
+          <div role="listitem"><span class="k">AF</span><span class="v">Servo + détection</span></div>
+          <div role="listitem"><span class="k">Obturateur</span><span class="v">méca / 1er rideau élec.</span></div>
+          <div role="listitem"><span class="k">C1 / C2 / C3</span><span class="v">oiseaux / portrait / nuit</span></div>
+        </div>
+        <p class="tip">
+          Obturateur <b>électronique</b> seulement pour le silence total sur sujet immobile :
+          sa lecture lente déforme ce qui bouge.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Pied de page avec lien retour -->
+  <footer>
+    Carnet personnel · Canon EOS R7 · William H. ·
+    <a href="index.html" style="color:var(--amber)">← Canon R7</a>
+  </footer>
+
+</div><!-- /.wrap -->
+
+<!-- ================================================================
+     JAVASCRIPT
+       1. Champ d'étoiles décoratif
+       2. Calculateur NPF / règle des 500 (pixel R7 ≈ 3,2 µm, crop 1,6)
+     ================================================================ -->
+<script>
+  /* ── 1. Champ d'étoiles ─────────────────────────────────────────── */
+  (function () {
+    const container = document.getElementById('stars');
+    let html = '';
+    for (let i = 0; i < 70; i++) {
+      const x     = (Math.random() * 100).toFixed(2);
+      const y     = (Math.random() * 100).toFixed(2);
+      const delay = (Math.random() * 4).toFixed(1);
+      const size  = (Math.random() * 1.5 + 0.5).toFixed(1);
+      html += `<i style="left:${x}%;top:${y}%;width:${size}px;height:${size}px;animation-delay:${delay}s"></i>`;
+    }
+    container.innerHTML = html;
+  })();
+
+  /* ── 2. Calculateur étoiles ─────────────────────────────────────── */
+  (function () {
+    const CROP  = 1.6;   // APS-C Canon
+    const PIXEL = 3.2;   // µm : 22,3 mm / 6960 px
+
+    const slider  = document.getElementById('focal');
+    const lensBtn = [...document.querySelectorAll('.ticks button[data-f]')];
+    const apBtn   = [...document.querySelectorAll('#apertures button')];
+    const $ = id => document.getElementById(id);
+
+    let f = 18, n = 3.5;
+
+    const fr = x => String(x).replace('.', ',');   // affichage décimal français
+
+    function update() {
+      const npf  = (35 * n + 30 * PIXEL) / f;      // règle NPF simplifiée
+      const r500 = 500 / (f * CROP);               // règle des 500
+      $('out').textContent   = Math.max(1, Math.floor(npf));
+      $('r500').textContent  = Math.floor(r500);
+      $('fdisp').textContent = f;
+      $('fval').textContent  = f;
+      $('eff').textContent   = Math.round(f * CROP);
+      $('ndisp').textContent = fr(n);
+      $('nval').textContent  = fr(n);
+
+      const pct = (f - slider.min) / (slider.max - slider.min) * 100;
+      slider.style.setProperty('--fill', pct + '%');
+
+      lensBtn.forEach(b => {
+        const on = +b.dataset.f === f;
+        b.classList.toggle('on', on); b.setAttribute('aria-pressed', on);
+      });
+      apBtn.forEach(b => {
+        const on = +b.dataset.n === n;
+        b.classList.toggle('on', on); b.setAttribute('aria-pressed', on);
+      });
+
+      $('note').innerHTML =
+        `<b>À ${f} mm f/${fr(n)} :</b> pose jusqu'à ~${Math.floor(npf)} s pour des étoiles nettes sur les 32,5 Mpx du R7. ` +
+        `La règle des 500 (${Math.floor(r500)} s) donne de petits traits visibles en zoomant. ` +
+        `Commence à ISO 3200, monte à 6400 si l'image est trop sombre.`;
+    }
+
+    slider.addEventListener('input', () => { f = +slider.value; update(); });
+    lensBtn.forEach(b => b.addEventListener('click', () => {
+      f = +b.dataset.f; n = +b.dataset.n; slider.value = f; update();
+    }));
+    apBtn.forEach(b => b.addEventListener('click', () => { n = +b.dataset.n; update(); }));
+
+    update();
+  })();
+</script>
+
+</body>
+</html>

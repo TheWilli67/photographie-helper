@@ -11,6 +11,7 @@
          au guide correspondant.
 
        Appareils disponibles :
+         · Canon EOS R7    →  canon-r7/index.html
          · Canon EOS 600D  →  canon-600d/index.html
          (d'autres boîtiers pourront être ajoutés ici)
        ================================================================ -->
@@ -114,7 +115,7 @@
     /* ================================================================
        GRILLE DES APPAREILS
        Une tuile par boîtier disponible dans le carnet.
-       Actuellement : 1 seule tuile (Canon EOS 600D).
+       Actuellement : Canon EOS R7 et Canon EOS 600D.
        ================================================================ */
     .cameras {
       display: grid;
@@ -224,6 +225,18 @@
        ================================================================ -->
   <main>
     <div class="cameras" role="list" aria-label="Appareils disponibles">
+
+      <!-- ── Tuile : Canon EOS R7 (boîtier actuel) ─────────────────────── -->
+      <!-- Renvoie vers l'accueil du guide Canon R7 (William H.)         -->
+      <a class="cam-tile" href="canon-r7/index.html" role="listitem"
+         aria-label="Accéder au guide Canon EOS R7">
+        <div class="cam-icon">📸</div>
+        <div class="cam-info">
+          <h2>Canon EOS R7</h2>
+          <div class="cam-specs">APS-C · crop <em>×1,6</em> · 32,5 Mpx · EF-S 18–55 · 55–250 · EF 50</div>
+        </div>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
 
       <!-- ── Tuile : Canon EOS 600D ──────────────────────────────────── -->
       <!-- Renvoie vers l'accueil du guide Canon 600D (William H.)       -->
